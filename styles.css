@@ -2,22 +2,28 @@
  box-sizing: border-box;
  padding: 0;
  margin: 0;
-
 }
 
 #panel{
-    width: 640px;
-    height: 640px;
     margin:20px auto;
     border: 1px solid black;
     padding: 0px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
 }
 
 .cuad{
-    width: 40px;
-    height: 40px;
+    width:20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid black;
 }
 
+.cuadFilled{
+    background-color: black;
+}
 div button{
     margin: 20px auto ;
     display: flex;
