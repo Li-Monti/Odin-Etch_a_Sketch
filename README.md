@@ -1,4 +1,4 @@
-#Odin Eatch a Sketch Gmae
+# Odin Eatch a Sketch Gmae
 
 Proyecto de Odin-Proyect el cual consisten en un juguete (pizarra magica) en el cual uno realiza trazos o dibujos, ademas de poder borrarlos.
 
