@@ -20,10 +20,14 @@
     padding: 0;
     border: 1px solid black;
 }
-
-.cuadFilled{
+#cuadFilled{
     background-color: black;
 }
+.cuad:hover{
+    background-color: black;
+}
+
+
 div button{
     margin: 20px auto ;
     display: flex;
