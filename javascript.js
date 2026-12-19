@@ -9,9 +9,21 @@ let numBaseCeldas = Number(prompt("Ingresa un numero entero"));
 let nCells = "";
 
 
-if(typeof numBaseCeldas !== "number" || numBaseCeldas === "" || numBaseCeldas=== 0){
+if(typeof numBaseCeldas !== "number" || numBaseCeldas === ""){
     numBaseCeldas = 16;
 }
+
+while(numBaseCeldas >100 || numBaseCeldas<=0 || numBaseCeldas%1 !== 0){
+    
+    numBaseCeldas = Number(prompt("Numero invalido, ingresa uno entre 1 y 100"));
+
+}
+    
+
+
+
+
+
 panelPrincipal.setAttribute("style", `width:${(numBaseCeldas*20)+2}px`);
 
 
