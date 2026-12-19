@@ -1,37 +1,40 @@
 const celda = document.createElement("div");
-
-
 const panelPrincipal = document.querySelector("#panel");
-
 const btnConfig = document.querySelector("#btn-config");
 const btnClear = document.querySelector("#btn-clear");
 
-let value = prompt("Ingrese el tamaño de la cuadricula"); 
 
-let numBaseCeldas = value;
+// Perdir por pantalla el numero de celdas
+let numBaseCeldas = Number(prompt("Ingresa un numero entero"));
+let nCells = "";
 
-if(typeof numBaseCeldas !== "number" ||numBaseCeldas === ""){
+
+if(typeof numBaseCeldas !== "number" || numBaseCeldas === "" || numBaseCeldas=== 0){
     numBaseCeldas = 16;
 }
 panelPrincipal.setAttribute("style", `width:${(numBaseCeldas*20)+2}px`);
 
-let nCellsX = "";
-let nCellsY = "";
-for(let x=0;x<numBaseCeldas**2;x++){
-    nCellsX += '<div class="cuad"></div>';
+
+
+// Crear las n celdas 
+for(let i=0;i<numBaseCeldas**2;i++){
+    nCells += '<div class="cuad"></div>';
     
     
 }
 
-panelPrincipal.innerHTML = nCellsX;
+// Insertamos las celdas en el panel principal
+panelPrincipal.innerHTML = nCells;
+
+// Seleccionamos cada una de las celdas y asignamos los event handler
 const listaCeldas = document.querySelectorAll(".cuad");
-
-
 let mouseIsDown = false;
 
 listaCeldas.forEach((celda)=>{
+    
     celda.addEventListener("mousedown", ()=>{mouseIsDown = true});
     celda.addEventListener("mouseup", ()=>{mouseIsDown = false});
+    
     celda.addEventListener("mousemove", ()=>{
         if(mouseIsDown){
             celda.setAttribute("id", "cuadFilled");
@@ -41,14 +44,16 @@ listaCeldas.forEach((celda)=>{
 
 
 btnClear.addEventListener("click", ()=>{
+
     listaCeldas.forEach((celda)=>{
         celda.removeAttribute("id", "cuadFilled");
+    });
+
 })
-})
+
 
 btnConfig.addEventListener("click", ()=>{
-    window.location.reload()
 
+    window.location.reload();
 
-    
 })
